@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<title>Things I Adore | Nur Aisya Personal Website</title>
+
+<meta name="description" content="My favourite books, music and personal interests" />
+<meta name="keywords" content="Books, Novels, Reading, Music, Vinyl, Albums" />
+<meta name="author" content="Nur Aisya Zulaikha" />
+
+<link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+
+<body>
+
+<div class="header">
+    <img src="images/banner.png" class="banner" alt="Between the Lines" />
+</div>
+
+<table class="navigation">
+<tr>
+    <td><a href="index.html">Home</a></td>
+    <td><a href="aboutme.html">About Me</a></td>
+    <td><a href="myroots.html">My Roots</a></td>
+    <td><a href="mycircle.html">My Circle</a></td>
+    <td><a href="thingsiadore.html" class="active">Things I Adore</a></td>
+    <td><a href="mywatchlist.html">My Watchlist</a></td>
+    <td><a href="lifeinframes.html">Life in Frames</a></td>
+    <td><a href="pawsandchaos.html">Paws &amp; Chaos</a></td>
+</tr>
+</table>
+
+<!-- NOVEL SECTION -->
+
+<div class="novelsection">
+
+    <div class="adoreheading">
+        <h2>Lost in the pages.</h2>
+        <p>Between fictional worlds and real-life feelings.</p>
+    </div>
+
+    <div class="bookshelf">
+
+        <img src="images/bookshelf.png"
+             class="shelfimage"
+             alt="Burgundy bookshelf" />
+
+        <div class="bookrow firstrow">
+
+            <button type="button" class="novel bookone"
+                    onclick="openBook(0)">
+                <img src="images/book1.png"
+                     alt="Norwegian Wood" />
+            </button>
+
+            <button type="button" class="novel booktwo"
+                    onclick="openBook(1)">
+                <img src="images/book2.png"
+                     alt="Intermezzo" />
+            </button>
+
+            <button type="button" class="novel bookthree"
+                    onclick="openBook(2)">
+                <img src="images/book3.png"
+                     alt="The Perks of Being a Wallflower" />
+            </button>
+
+        </div>
+
+        <div class="bookrow secondrow">
+
+            <button type="button" class="novel bookfour"
+                    onclick="openBook(3)">
+                <img src="images/book4.png"
+                     alt="A Little Life" />
+            </button>
+
+            <button type="button" class="novel bookfive"
+                    onclick="openBook(4)">
+                <img src="images/book5.png"
+                     alt="Betting on You" />
+            </button>
+
+            <button type="button" class="novel booksix"
+                    onclick="openBook(5)">
+                <img src="images/book6.png"
+                     alt="The Five People You Meet in Heaven" />
+            </button>
+
+        </div>
+
+    </div>
+
+    <p class="bookhint">
+        Pick a book to discover my little thoughts.
+    </p>
+
+</div>
+
+<!-- MUSIC SECTION -->
+
+<div class="musicsection">
+
+    <div class="musicheading" id="musicheading">
+        <h2>On repeat.</h2>
+        <p>The soundtrack to my little world.</p>
+    </div>
+
+    <!-- FIRST VINYL SHELF -->
+
+    <div class="vinylcollection">
+
+        <div class="albumrow">
+
+            <button type="button"
+                    class="albumbutton"
+                    onclick="openAlbum(0)">
+                <img src="images/album1.png"
+                     alt="Nights by Frank Ocean" />
+            </button>
+
+            <button type="button"
+                    class="albumbutton"
+                    onclick="openAlbum(1)">
+                <img src="images/album2.png"
+                     alt="Jennah's Interlude by Blue Iverson" />
+            </button>
+
+            <button type="button"
+                    class="albumbutton"
+                    onclick="openAlbum(2)">
+                <img src="images/album3.png"
+                     alt="Streetcar by Daniel Caesar" />
+            </button>
+
+        </div>
+
+        <div class="vinylshelf">
+            <img src="images/vinylshelf.png"
+                 alt="Wooden vinyl shelf" />
+        </div>
+
+    </div>
+
+    <!-- SECOND VINYL SHELF -->
+
+    <div class="vinylcollection secondcollection">
+
+        <div class="albumrow">
+
+            <button type="button"
+                    class="albumbutton"
+                    onclick="openAlbum(3)">
+                <img src="images/album4.png"
+                     alt="Baby Came Home 2 / Valentines by The Neighbourhood" />
+            </button>
+
+            <button type="button"
+                    class="albumbutton"
+                    onclick="openAlbum(4)">
+                <img src="images/album5.png"
+                     alt="Sweet Boy by Malcolm Todd" />
+            </button>
+
+            <button type="button"
+                    class="albumbutton"
+                    onclick="openAlbum(5)">
+                <img src="images/album6.png"
+                     alt="Linger by The Cranberries" />
+            </button>
+
+        </div>
+
+        <div class="vinylshelf">
+            <img src="images/vinylshelf.png"
+                 alt="Wooden vinyl shelf" />
+        </div>
+
+    </div>
+
+    <p class="musichint">
+        Pick an album and let the music play.
+    </p>
+
+</div>
+
+<!-- PERSONAL READING JOURNAL -->
+
+<div class="bookoverlay" id="bookoverlay"
+     onclick="closeOutside(event)">
+
+    <div class="readingjournal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="journaltitle">
+
+        <button type="button" class="closejournal"
+                onclick="closeBook()" aria-label="Close review">
+            &#215;
+        </button>
+
+        <p class="journallabel">
+            FROM MY READING JOURNAL
+        </p>
+
+        <img id="journalcover"
+             class="journalcover"
+             src="images/book1.png"
+             alt="Book cover" />
+
+        <h2 id="journaltitle"></h2>
+
+        <p id="journalauthor"></p>
+
+        <div id="journalstars"
+             class="journalstars"></div>
+
+        <p id="journalrating"></p>
+
+        <hr />
+
+        <p class="journallabel">
+            MY LITTLE REVIEW
+        </p>
+
+        <p id="journalreview"></p>
+
+        <p class="journalending">
+            Another story to keep close.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- MUSIC PLAYER POP-UP -->
+
+<div class="musicoverlay"
+     id="musicoverlay"
+     onclick="closeMusicOutside(event)">
+
+    <div class="listeningroom"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="songtitle">
+
+        <div class="musicplayerheader">
+
+            <span>THE LISTENING ROOM</span>
+
+            <button type="button"
+                    class="closemusic"
+                    onclick="closeAlbum()"
+                    aria-label="Close music player">
+                &#215;
+            </button>
+
+        </div>
+
+        <div class="recorddisplay">
+
+            <div class="recordslide" id="recordslide">
+
+                <div class="vinylrecord" id="vinylrecord">
+
+                    <div class="recordlabel">
+
+                        <span id="recordartist"></span>
+
+                        <div class="recordhole"></div>
+
+                        <span>SIDE A</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="playercover">
+
+                <img id="playeralbum"
+                     src="images/album1.png"
+                     alt="Album cover" />
+
+            </div>
+
+        </div>
+
+        <p class="nowplaying">
+            CURRENTLY PLAYING
+        </p>
+
+        <div class="songtitlerow">
+
+            <h2 id="songtitle"></h2>
+
+            <span id="songnumber"></span>
+
+        </div>
+
+        <p id="songartist"></p>
+
+        <div class="musicprogress">
+
+            <input type="range"
+                   id="songprogress"
+                   min="0"
+                   max="100"
+                   value="0"
+                   aria-label="Song progress" />
+
+            <div class="musictime">
+
+                <span id="currenttime">0:00</span>
+
+                <span id="totaltime">0:00</span>
+
+            </div>
+
+        </div>
+
+        <div class="musiccontrols">
+
+            <button type="button"
+                    class="trackbutton"
+                    onclick="previousSong()">
+                PREV
+            </button>
+
+            <button type="button"
+                    id="playmusic"
+                    class="playmusic"
+                    onclick="toggleMusic()"
+                    aria-label="Play or pause">
+                &#9654;
+            </button>
+
+            <button type="button"
+                    class="trackbutton"
+                    onclick="nextSong()">
+                NEXT
+            </button>
+
+        </div>
+
+        <p id="songquote"></p>
+
+        <p id="musicstatus" aria-live="polite"></p>
+
+        <p class="musicending">
+            FROM MY RECORD COLLECTION
+        </p>
+
+        <audio id="myaudio" preload="none">
+            Your browser does not support audio.
+        </audio>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 Between the Lines. All rights reserved.</p>
+    <p class="footerdetails">This website is created for educational purposes only.<br />
+    Recommended Browser: Google Chrome | Resolution: 1366 &times; 768</p>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+/* MY PERSONAL READING JOURNAL */
+
+var books = [
+
+    {
+        title: "Norwegian Wood",
+        author: "Haruki Murakami",
+        rating: 4,
+        cover: "images/book1.png",
+
+        review: "A beautifully written story about love, loneliness and loss. It feels quiet but emotionally heavy at the same time. Some parts were a little slow, but the feelings behind the story stayed with me."
+    },
+
+    {
+        title: "Intermezzo",
+        author: "Sally Rooney",
+        rating: 5,
+        cover: "images/book2.png",
+
+        review: "I love how this book explores complicated relationships, grief and human emotions. The characters feel so real and imperfect. There is something beautiful about the way Sally Rooney writes about ordinary life."
+    },
+
+    {
+        title: "The Perks of Being a Wallflower",
+        author: "Stephen Chbosky",
+        rating: 5,
+        cover: "images/book3.png",
+
+        review: "This book feels like a warm hug on a bad day. It captures the beauty and confusion of growing up, finding friends and trying to understand yourself. Definitely a story that holds a special place in my heart."
+    },
+
+    {
+        title: "A Little Life",
+        author: "Hanya Yanagihara",
+        rating: 5,
+        cover: "images/book4.png",
+
+        review: "Emotionally devastating but beautifully written. This book broke my heart in ways I never expected. It is a painful story about friendship, love and suffering that is almost impossible to forget."
+    },
+
+    {
+        title: "Betting on You",
+        author: "Lynn Painter",
+        rating: 4,
+        cover: "images/book5.png",
+
+        review: "A cute, funny and comforting romance. I really enjoyed the playful conversations and chemistry between the characters. A little predictable, but still a lovely escape from reality."
+    },
+
+    {
+        title: "The Five People You Meet in Heaven",
+        author: "Mitch Albom",
+        rating: 5,
+        cover: "images/book6.png",
+
+        review: "A simple yet meaningful story that changed the way I think about life. It reminds me that every person we meet and every little thing we do can have a purpose. Beautiful, emotional and full of life lessons."
+    }
+
+];
+
+var previousFocus = null;
+
+/* OPEN BOOK REVIEW */
+
+function openBook(index) {
+
+    var book = books[index];
+
+    previousFocus = document.activeElement;
+
+    document.getElementById("journaltitle").textContent =
+        book.title;
+
+    document.getElementById("journalauthor").textContent =
+        "by " + book.author;
+
+    document.getElementById("journalcover").src =
+        book.cover;
+
+    document.getElementById("journalcover").alt =
+        book.title;
+
+    document.getElementById("journalrating").textContent =
+        book.rating + "/5 - My personal rating";
+
+    document.getElementById("journalreview").textContent =
+        book.review;
+
+    var stars = "";
+
+    for (var i = 1; i <= 5; i++) {
+
+        if (i <= book.rating) {
+
+            stars += "\u2605";
+
+        } else {
+
+            stars += "\u2606";
+
+        }
+
+    }
+
+    document.getElementById("journalstars").textContent =
+        stars;
+
+    document.getElementById("bookoverlay")
+        .classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+    document.querySelector(".closejournal").focus();
+
+}
+
+/* CLOSE BOOK REVIEW */
+
+function closeBook() {
+
+    document.getElementById("bookoverlay")
+        .classList.remove("show");
+
+    document.body.style.overflow = "";
+
+    if (previousFocus) {
+
+        previousFocus.focus();
+
+    }
+
+}
+
+/* CLICK OUTSIDE TO CLOSE BOOK */
+
+function closeOutside(event) {
+
+    if (event.target.id === "bookoverlay") {
+
+        closeBook();
+
+    }
+
+}
+
+/* MY RECORD COLLECTION */
+
+var songs = [
+
+    {
+        title: "Nights",
+        artist: "Frank Ocean",
+        cover: "images/album1.png",
+        audio: "audio/song1.mp3",
+        colour: "#C8B89B",
+
+        quote: "For the late nights and all the thoughts in between."
+    },
+
+    {
+        title: "Jennah's Interlude",
+        artist: "Blue Iverson",
+        cover: "images/album2.png",
+        audio: "audio/song2.mp3",
+        colour: "#B9A98C",
+
+        quote: "A little escape from the noise of everyday life."
+    },
+
+    {
+        title: "Streetcar",
+        artist: "Daniel Caesar",
+        cover: "images/album3.png",
+        audio: "audio/song3.mp3",
+        colour: "#8F4147",
+
+        quote: "Some songs feel like memories you cannot quite explain."
+    },
+
+    {
+        title: "Baby Came Home 2 / Valentines",
+        artist: "The Neighbourhood",
+        cover: "images/album4.png",
+        audio: "audio/song4.mp3",
+        colour: "#A7A7A7",
+
+        quote: "For the nights when everything feels a little more cinematic."
+    },
+
+    {
+        title: "Sweet Boy",
+        artist: "Malcolm Todd",
+        cover: "images/album5.png",
+        audio: "audio/song5.mp3",
+        colour: "#B9A58A",
+
+        quote: "A little groove for the good days."
+    },
+
+    {
+        title: "Linger",
+        artist: "The Cranberries",
+        cover: "images/album6.png",
+        audio: "audio/song6.mp3",
+        colour: "#A4A58B",
+
+        quote: "A timeless melody that feels like nostalgia."
+    }
+
+];
+
+var currentSong = 0;
+
+var musicPreviousFocus = null;
+
+var audio = document.getElementById("myaudio");
+
+var progress = document.getElementById("songprogress");
+
+var vinyl = document.getElementById("vinylrecord");
+
+var playButton = document.getElementById("playmusic");
+
+var musicOverlay = document.getElementById("musicoverlay");
+
+var musicStatus = document.getElementById("musicstatus");
+
+/* OPEN MUSIC PLAYER */
+
+function openAlbum(index) {
+
+    musicPreviousFocus = document.activeElement;
+
+    musicOverlay.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+    loadSong(index);
+
+    document.querySelector(".closemusic").focus();
+
+}
+
+/* LOAD SELECTED SONG */
+
+function loadSong(index) {
+
+    audio.pause();
+
+    currentSong = index;
+
+    var song = songs[currentSong];
+
+    document.getElementById("songtitle").textContent =
+        song.title;
+
+    document.getElementById("songartist").textContent =
+        song.artist;
+
+    document.getElementById("playeralbum").src =
+        song.cover;
+
+    document.getElementById("playeralbum").alt =
+        song.artist + " album cover";
+
+    document.getElementById("recordartist").textContent =
+        song.artist;
+
+    document.getElementById("songnumber").textContent =
+        "0" + (currentSong + 1);
+
+    document.getElementById("songquote").textContent =
+        song.quote;
+
+    document.querySelector(".recordlabel")
+        .style.backgroundColor = song.colour;
+
+    musicStatus.textContent = "";
+
+    progress.value = 0;
+
+    document.getElementById("currenttime").textContent =
+        "0:00";
+
+    document.getElementById("totaltime").textContent =
+        "0:00";
+
+    /* RESTART VINYL SLIDE ANIMATION */
+
+    var recordSlide =
+        document.getElementById("recordslide");
+
+    recordSlide.classList.remove("slideout");
+
+    void recordSlide.offsetWidth;
+
+    recordSlide.classList.add("slideout");
+
+    /* LOAD AUDIO */
+
+    audio.src = song.audio;
+
+    audio.load();
+
+    startMusic();
+
+}
+
+/* PLAY MUSIC */
+
+function startMusic() {
+
+    musicStatus.textContent = "";
+
+    var requestedSource = audio.src;
+
+    var playRequest = audio.play();
+
+    if (playRequest !== undefined) {
+
+        playRequest.catch(function(error) {
+
+            if (
+                error.name === "AbortError" ||
+                audio.src !== requestedSource ||
+                !musicOverlay.classList.contains("show")
+            ) {
+
+                return;
+
+            }
+
+            vinyl.classList.remove("playing");
+
+            playButton.textContent = "\u25B6";
+
+            musicStatus.textContent =
+                "Unable to play audio. Please check the MP3 file or press play again.";
+
+        });
+
+    }
+
+}
+
+/* PLAY AND PAUSE BUTTON */
+
+function toggleMusic() {
+
+    if (audio.paused) {
+
+        startMusic();
+
+    } else {
+
+        audio.pause();
+
+    }
+
+}
+
+/* PREVIOUS SONG */
+
+function previousSong() {
+
+    currentSong =
+        (currentSong - 1 + songs.length) % songs.length;
+
+    loadSong(currentSong);
+
+}
+
+/* NEXT SONG */
+
+function nextSong() {
+
+    currentSong =
+        (currentSong + 1) % songs.length;
+
+    loadSong(currentSong);
+
+}
+
+/* SPIN VINYL WHEN AUDIO PLAYS */
+
+audio.addEventListener("playing", function() {
+
+    vinyl.classList.add("playing");
+
+    playButton.textContent = "\u2161";
+
+    playButton.setAttribute("aria-label", "Pause");
+
+    musicStatus.textContent = "";
+
+});
+
+/* STOP VINYL WHEN AUDIO PAUSES */
+
+audio.addEventListener("pause", function() {
+
+    vinyl.classList.remove("playing");
+
+    playButton.textContent = "\u25B6";
+
+    playButton.setAttribute("aria-label", "Play");
+
+});
+
+/* STOP VINYL WHILE AUDIO BUFFERS */
+
+audio.addEventListener("waiting", function() {
+
+    vinyl.classList.remove("playing");
+
+});
+
+/* FORMAT AUDIO TIME */
+
+function formatTime(seconds) {
+
+    if (!isFinite(seconds) || seconds < 0) {
+
+        return "0:00";
+
+    }
+
+    var minutes = Math.floor(seconds / 60);
+
+    var remaining = Math.floor(seconds % 60);
+
+    if (remaining < 10) {
+
+        remaining = "0" + remaining;
+
+    }
+
+    return minutes + ":" + remaining;
+
+}
+
+/* DISPLAY SONG DURATION */
+
+audio.addEventListener("loadedmetadata", function() {
+
+    document.getElementById("totaltime").textContent =
+        formatTime(audio.duration);
+
+});
+
+/* UPDATE PROGRESS BAR */
+
+audio.addEventListener("timeupdate", function() {
+
+    if (isFinite(audio.duration) && audio.duration > 0) {
+
+        progress.value =
+            (audio.currentTime / audio.duration) * 100;
+
+    }
+
+    document.getElementById("currenttime").textContent =
+        formatTime(audio.currentTime);
+
+});
+
+/* SEEK THROUGH SONG */
+
+progress.addEventListener("input", function() {
+
+    if (isFinite(audio.duration) && audio.duration > 0) {
+
+        audio.currentTime =
+            (progress.value / 100) * audio.duration;
+
+    }
+
+});
+
+/* AUTOMATICALLY PLAY NEXT SONG */
+
+audio.addEventListener("ended", function() {
+
+    if (musicOverlay.classList.contains("show")) {
+
+        nextSong();
+
+    }
+
+});
+
+/* HANDLE MISSING AUDIO FILE */
+
+audio.addEventListener("error", function() {
+
+    if (musicOverlay.classList.contains("show")) {
+
+        vinyl.classList.remove("playing");
+
+        playButton.textContent = "\u25B6";
+
+        musicStatus.textContent =
+            "Audio file not found or unsupported.";
+
+    }
+
+});
+
+/* CLOSE MUSIC PLAYER */
+
+function closeAlbum() {
+
+    musicOverlay.classList.remove("show");
+
+    audio.pause();
+
+    if (audio.readyState > 0) {
+
+        audio.currentTime = 0;
+
+    }
+
+    vinyl.classList.remove("playing");
+
+    playButton.textContent = "\u25B6";
+
+    progress.value = 0;
+
+    document.body.style.overflow = "";
+
+    if (musicPreviousFocus) {
+
+        musicPreviousFocus.focus();
+
+    }
+
+}
+
+/* CLICK OUTSIDE MUSIC PLAYER */
+
+function closeMusicOutside(event) {
+
+    if (event.target.id === "musicoverlay") {
+
+        closeAlbum();
+
+    }
+
+}
+
+/* MUSIC TITLE TYPING ANIMATION ON SCROLL */
+
+var musicHeading =
+    document.getElementById("musicheading");
+
+if ("IntersectionObserver" in window) {
+
+    var headingObserver =
+        new IntersectionObserver(function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("animate");
+
+                    headingObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+
+            threshold: 0.5
+
+        });
+
+    headingObserver.observe(musicHeading);
+
+} else {
+
+    musicHeading.classList.add("animate");
+
+}
+
+/* PRESS ESCAPE TO CLOSE POP-UPS */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        if (
+            musicOverlay.classList.contains("show")
+        ) {
+
+            closeAlbum();
+
+        } else if (
+            document.getElementById("bookoverlay")
+                .classList.contains("show")
+        ) {
+
+            closeBook();
+
+        }
+
+    }
+
+});
+//]]>
+</script>
+
+</body>
+</html>

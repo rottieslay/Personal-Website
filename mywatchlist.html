@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<title>My Watchlist | Nur Aisya Personal Website</title>
+
+<meta name="description" content="My favourite movies and series" />
+<meta name="keywords" content="Movies, Series, Cinema, Watchlist" />
+<meta name="author" content="Nur Aisya Zulaikha" />
+
+<link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+
+<body>
+
+<div class="header">
+<img src="images/banner.png" class="banner" alt="Between the Lines" />
+</div>
+
+<table class="navigation">
+<tr>
+<td><a href="index.html">Home</a></td>
+<td><a href="aboutme.html">About Me</a></td>
+<td><a href="myroots.html">My Roots</a></td>
+<td><a href="mycircle.html">My Circle</a></td>
+<td><a href="thingsiadore.html">Things I Adore</a></td>
+<td><a href="mywatchlist.html" class="active">My Watchlist</a></td>
+<td><a href="lifeinframes.html">Life in Frames</a></td>
+<td><a href="pawsandchaos.html">Paws &amp; Chaos</a></td>
+</tr>
+</table>
+
+<div class="watchpage" id="watchtop">
+
+<div class="watchheading">
+<h2>My little cinema.</h2>
+<p>A thousand lives through a single screen.</p>
+</div>
+
+<div class="cinemalinks">
+<a href="#collection">The Collection</a>
+<span> | </span>
+<a href="#trailers">The Screening Room</a>
+</div>
+
+<div class="collectionpaper" id="collection">
+
+<p class="collectionlabel">THE PERSONAL WATCHLIST</p>
+
+<div class="watchfilters">
+
+<button type="button" class="filterbutton selected" onclick="filterWatch('All', this)">All</button>
+
+<button type="button" class="filterbutton" onclick="filterWatch('Movie', this)">Movies</button>
+
+<button type="button" class="filterbutton" onclick="filterWatch('Series', this)">Series</button>
+
+</div>
+
+<table class="watchgrid">
+<tbody id="postercollection">
+</tbody>
+</table>
+
+<p class="watchhint">
+<i>Pick a poster and step into another world.</i>
+</p>
+
+</div>
+
+
+<!-- MINI CINEMA -->
+
+<div class="screeningsection" id="trailers">
+
+<div class="watchheading">
+<h2>A glimpse into another world.</h2>
+<p>Some stories deserve a little preview.</p>
+</div>
+
+<div class="cinemaroom">
+
+<p class="cinemalabel">THE SCREENING ROOM</p>
+
+<div class="cinemastage">
+
+<div class="curtaintop"></div>
+<div class="curtainleft"></div>
+<div class="curtainright"></div>
+
+<div class="cinemascreen">
+
+<video id="trailervideo"
+class="poster-mode"
+controls="controls"
+preload="metadata"
+poster="images/watch22.png"
+playsinline="playsinline">
+
+<source src="videos/watch1.mp4" type="video/mp4" />
+
+Your browser does not support this video.
+
+</video>
+
+</div>
+
+</div>
+
+<h2 id="trailertitle">Letters to Juliet</h2>
+
+<p id="traileryear">2010 | Romance</p>
+
+<div class="trailerchoices">
+
+<button type="button" class="trailerchoice chosen" onclick="changeTrailer(0)">
+<img src="images/watch22.png" alt="Letters to Juliet" />
+<span>01</span>
+<b>Letters to Juliet</b>
+</button>
+
+<button type="button" class="trailerchoice" onclick="changeTrailer(1)">
+<img src="images/watch10.png" alt="The Vampire Diaries" />
+<span>02</span>
+<b>The Vampire Diaries</b>
+</button>
+
+<button type="button" class="trailerchoice" onclick="changeTrailer(2)">
+<img src="images/watch13.png" alt="10 Things I Hate About You" />
+<span>03</span>
+<b>10 Things I Hate About You</b>
+</button>
+
+</div>
+
+<p class="cinemaend">
+<i>Good stories stay with you long after the credits roll.</i>
+</p>
+
+</div>
+
+<div class="watchexternal">
+
+<p>More stories, more worlds to discover.</p>
+
+<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">Explore IMDb</a>
+
+<span> | </span>
+
+<a href="https://letterboxd.com/" target="_blank" rel="noopener noreferrer">Explore Letterboxd</a>
+
+</div>
+
+</div>
+
+<div class="backtop">
+<a href="#watchtop">Back to Top &#8593;</a>
+</div>
+
+</div>
+
+
+<!-- CINEMA TICKET POPUP -->
+
+<div id="watchpopup" class="watchoverlay" onclick="outsideTicket(event)">
+
+<div class="cinematicket">
+
+<button type="button" class="closeticket" onclick="closeTicket()" aria-label="Close ticket">&#215;</button>
+
+<div class="ticketheader">
+
+<span>BETWEEN THE LINES</span>
+
+<h2>Admit One</h2>
+
+<p>MY PERSONAL CINEMA</p>
+
+</div>
+
+<div class="ticketbody">
+
+<img id="ticketposter" src="images/watch1.png" alt="Movie poster" />
+
+<div class="ticketinfo">
+
+<h2 id="tickettitle"></h2>
+
+<p id="ticketdetails"></p>
+
+<div id="ticketrating"></div>
+
+<p id="ticketreview"></p>
+
+</div>
+
+</div>
+
+<div class="ticketbottom">
+
+<div class="ticketbarcode"></div>
+
+<p>ONE TICKET. A THOUSAND FEELINGS.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 Between the Lines. All rights reserved.</p>
+    <p class="footerdetails">This website is created for educational purposes only.<br />
+    Recommended Browser: Google Chrome | Resolution: 1366 &times; 768</p>
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script type="text/javascript">
+//<![CDATA[
+
+var watchlist = [
+
+{
+title: "Stranger Things",
+year: "2016",
+type: "Series",
+genre: "Sci-fi / Mystery",
+rating: 5,
+review: "The perfect mix of friendship, mystery and supernatural chaos. Hawkins will always have a special place in my heart."
+},
+
+{
+title: "Notting Hill",
+year: "1999",
+type: "Movie",
+genre: "Romance / Comedy",
+rating: 5,
+review: "A soft and charming love story that makes ordinary moments feel extraordinary."
+},
+
+{
+title: "Jennifer's Body",
+year: "2009",
+type: "Movie",
+genre: "Horror / Comedy",
+rating: 4,
+review: "Dark, iconic and unapologetically chaotic. Definitely not your typical horror movie."
+},
+
+{
+title: "La La Land",
+year: "2016",
+type: "Movie",
+genre: "Romance / Musical",
+rating: 5,
+review: "Beautiful music, big dreams and a love story that hurts in the prettiest way."
+},
+
+{
+title: "Twilight",
+year: "2008",
+type: "Movie",
+genre: "Romance / Fantasy",
+rating: 4,
+review: "The rainy atmosphere, the soundtrack and the dramatic romance make this such a nostalgic watch."
+},
+
+{
+title: "The Summer I Turned Pretty",
+year: "2022",
+type: "Series",
+genre: "Romance / Drama",
+rating: 4,
+review: "Summer nostalgia, complicated feelings and endless relationship drama. Somehow, I always want another episode."
+},
+
+{
+title: "The Maze Runner",
+year: "2014",
+type: "Movie",
+genre: "Action / Sci-fi",
+rating: 5,
+review: "Fast-paced, mysterious and impossible to stop watching. Every moment keeps me curious."
+},
+
+{
+title: "Ginny & Georgia",
+year: "2021",
+type: "Series",
+genre: "Comedy / Drama",
+rating: 4,
+review: "Messy relationships, family secrets and characters who make questionable decisions. Addictive in the best way."
+},
+
+{
+title: "The Notebook",
+year: "2004",
+type: "Movie",
+genre: "Romance / Drama",
+rating: 5,
+review: "A timeless love story that makes me believe in romance and cry at the same time."
+},
+
+{
+title: "The Vampire Diaries",
+year: "2009",
+type: "Series",
+genre: "Fantasy / Drama",
+rating: 5,
+review: "Mystic Falls, complicated love stories and supernatural drama. An entire era of my life."
+},
+
+{
+title: "How to Lose a Guy in 10 Days",
+year: "2003",
+type: "Movie",
+genre: "Romance / Comedy",
+rating: 5,
+review: "The chemistry, the outfits and the ridiculous flirting. Everything I love about classic rom-coms."
+},
+
+{
+title: "500 Days of Summer",
+year: "2009",
+type: "Movie",
+genre: "Romance / Drama",
+rating: 4,
+review: "A beautiful reminder that love does not always happen the way we imagine it."
+},
+
+{
+title: "10 Things I Hate About You",
+year: "1999",
+type: "Movie",
+genre: "Romance / Comedy",
+rating: 5,
+review: "The sarcasm, the chemistry and that iconic poem. Forever one of my favourite teen rom-coms."
+},
+
+{
+title: "Girl, Interrupted",
+year: "1999",
+type: "Movie",
+genre: "Psychological Drama",
+rating: 5,
+review: "An emotional and thought-provoking story about identity, friendship and the complicated journey of healing."
+},
+
+{
+title: "The Perks of Being a Wallflower",
+year: "2012",
+type: "Movie",
+genre: "Coming-of-age / Drama",
+rating: 5,
+review: "A story that feels deeply personal. It captures friendship, growing up and the feeling of finally belonging."
+},
+
+{
+title: "Saltburn",
+year: "2023",
+type: "Movie",
+genre: "Psychological Thriller",
+rating: 4,
+review: "Visually stunning, strange and unsettling. The kind of movie that stays in your mind."
+},
+
+{
+title: "The Devil Wears Prada",
+year: "2006",
+type: "Movie",
+genre: "Comedy / Drama",
+rating: 5,
+review: "Fashion, ambition and iconic dialogue. A movie that never goes out of style."
+},
+
+{
+title: "27 Dresses",
+year: "2008",
+type: "Movie",
+genre: "Romance / Comedy",
+rating: 4,
+review: "A sweet and funny comfort movie with all the classic rom-com moments I adore."
+},
+
+{
+title: "The Princess Diaries",
+year: "2001",
+type: "Movie",
+genre: "Comedy / Family",
+rating: 5,
+review: "Every girl's little princess fantasy. Charming, funny and endlessly nostalgic."
+},
+
+{
+title: "Mr. & Mrs. Smith",
+year: "2005",
+type: "Movie",
+genre: "Action / Romance",
+rating: 4,
+review: "Action, romance and effortless chemistry. A chaotic relationship with an entertaining twist."
+},
+
+{
+title: "Just My Luck",
+year: "2006",
+type: "Movie",
+genre: "Romance / Comedy",
+rating: 4,
+review: "A fun and lighthearted rom-com that feels like a little trip back to the 2000s."
+},
+
+{
+title: "Letters to Juliet",
+year: "2010",
+type: "Movie",
+genre: "Romance / Adventure",
+rating: 5,
+review: "Italy, handwritten letters and a beautiful second chance at love. Everything about this movie feels magical."
+},
+
+{
+title: "The Proposal",
+year: "2009",
+type: "Movie",
+genre: "Romance / Comedy",
+rating: 5,
+review: "A fake engagement, hilarious arguments and unexpected romance. The perfect comfort movie."
+},
+
+{
+title: "It Takes Two",
+year: "1995",
+type: "Movie",
+genre: "Comedy / Family",
+rating: 4,
+review: "Sweet, playful and full of childhood nostalgia. A lovely movie for a cosy day."
+},
+
+{
+title: "Euphoria",
+year: "2019",
+type: "Series",
+genre: "Teen Drama",
+rating: 4,
+review: "Intense emotions, complicated characters and unforgettable visuals. A difficult but captivating watch."
+}
+
+];
+
+
+/* DISPLAY ALL POSTERS */
+
+function renderWatch(category) {
+
+var collection = document.getElementById("postercollection");
+
+collection.innerHTML = "";
+
+var row;
+var count = 0;
+
+for (var i = 0; i < watchlist.length; i++) {
+
+if (category !== "All" && watchlist[i].type !== category) {
+continue;
+}
+
+if (count % 5 === 0) {
+
+row = document.createElement("tr");
+
+collection.appendChild(row);
+
+}
+
+var cell = document.createElement("td");
+
+var link = document.createElement("a");
+
+link.href = "images/watch" + (i + 1) + ".png";
+
+link.className = "posterlink";
+
+link.title = watchlist[i].title;
+
+link.setAttribute(
+"onclick",
+"openTicket(" + i + "); return false;"
+);
+
+var poster = document.createElement("img");
+
+poster.src = "images/watch" + (i + 1) + ".png";
+
+poster.alt = watchlist[i].title;
+
+poster.loading = "lazy";
+
+link.appendChild(poster);
+
+cell.appendChild(link);
+
+row.appendChild(cell);
+
+count++;
+
+}
+
+if (row && count % 5 !== 0) {
+
+while (row.children.length < 5) {
+
+row.appendChild(document.createElement("td"));
+
+}
+
+}
+
+}
+
+
+/* FILTER BUTTONS */
+
+function filterWatch(category, button) {
+
+var buttons = document.querySelectorAll(".filterbutton");
+
+for (var i = 0; i < buttons.length; i++) {
+
+buttons[i].classList.remove("selected");
+
+}
+
+button.classList.add("selected");
+
+renderWatch(category);
+
+}
+
+
+/* CINEMA TICKET POPUP */
+
+var previousFocus;
+
+function openTicket(index) {
+
+var movie = watchlist[index];
+
+previousFocus = document.activeElement;
+
+document.getElementById("ticketposter").src =
+"images/watch" + (index + 1) + ".png";
+
+document.getElementById("ticketposter").alt =
+movie.title;
+
+document.getElementById("tickettitle").textContent =
+movie.title;
+
+document.getElementById("ticketdetails").textContent =
+movie.year + " | " + movie.type + " | " + movie.genre;
+
+document.getElementById("ticketreview").textContent =
+movie.review;
+
+var stars = "";
+
+for (var i = 0; i < 5; i++) {
+
+stars += i < movie.rating ? "\u2605" : "\u2606";
+
+}
+
+document.getElementById("ticketrating").textContent =
+stars + " " + movie.rating + "/5";
+
+var popup = document.getElementById("watchpopup");
+
+popup.classList.add("open");
+
+popup.setAttribute("role", "dialog");
+
+popup.setAttribute("aria-modal", "true");
+
+popup.setAttribute("aria-labelledby", "tickettitle");
+
+document.body.style.overflow = "hidden";
+
+document.querySelector(".closeticket").focus();
+
+}
+
+function closeTicket() {
+
+document.getElementById("watchpopup").classList.remove("open");
+
+document.body.style.overflow = "";
+
+if (previousFocus) {
+
+previousFocus.focus();
+
+}
+
+}
+
+function outsideTicket(event) {
+
+if (event.target.id === "watchpopup") {
+
+closeTicket();
+
+}
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+if (!document.getElementById("watchpopup").classList.contains("open")) {
+
+return;
+
+}
+
+if (event.key === "Escape") {
+
+closeTicket();
+
+}
+
+if (event.key === "Tab") {
+
+event.preventDefault();
+
+document.querySelector(".closeticket").focus();
+
+}
+
+});
+
+
+/* MINI CINEMA TRAILERS */
+
+var trailers = [
+
+{
+title: "Letters to Juliet",
+details: "2010 | Romance",
+video: "videos/watch1.mp4",
+poster: "images/watch22.png"
+},
+
+{
+title: "The Vampire Diaries",
+details: "2009 | Fantasy / Drama",
+video: "videos/watch2.mp4",
+poster: "images/watch10.png"
+},
+
+{
+title: "10 Things I Hate About You",
+details: "1999 | Romance / Comedy",
+video: "videos/watch3.mp4",
+poster: "images/watch13.png"
+}
+
+];
+
+var player = document.getElementById("trailervideo");
+
+
+/* POSTER SIZE BEFORE PLAYING */
+
+function showPosterMode() {
+
+player.classList.remove("video-mode");
+
+player.classList.add("poster-mode");
+
+}
+
+
+/* FULL FRAME DURING VIDEO */
+
+function showVideoMode() {
+
+player.classList.remove("poster-mode");
+
+player.classList.add("video-mode");
+
+}
+
+player.addEventListener("playing", function() {
+
+showVideoMode();
+
+});
+
+
+/* RETURN TO POSTER WHEN VIDEO ENDS */
+
+player.addEventListener("ended", function() {
+
+showPosterMode();
+
+player.load();
+
+});
+
+
+/* CHANGE TRAILER */
+
+function changeTrailer(index) {
+
+var trailer = trailers[index];
+
+player.pause();
+
+showPosterMode();
+
+player.poster = trailer.poster;
+
+player.src = trailer.video;
+
+player.load();
+
+document.getElementById("trailertitle").textContent =
+trailer.title;
+
+document.getElementById("traileryear").textContent =
+trailer.details;
+
+var choices = document.querySelectorAll(".trailerchoice");
+
+for (var i = 0; i < choices.length; i++) {
+
+choices[i].classList.remove("chosen");
+
+}
+
+choices[index].classList.add("chosen");
+
+var playback = player.play();
+
+if (playback !== undefined) {
+
+playback.catch(function() {
+
+showPosterMode();
+
+});
+
+}
+
+}
+
+
+/* DISPLAY COLLECTION */
+
+renderWatch("All");
+
+//]]>
+</script>
+
+</body>
+</html>

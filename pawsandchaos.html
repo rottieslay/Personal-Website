@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<title>Paws &amp; Chaos | Nur Aisya Personal Website</title>
+
+<meta charset="UTF-8" />
+<meta name="description" content="A collection of my favourite cat memories" />
+<meta name="keywords" content="Cats, Pets, Photos, Videos" />
+<meta name="author" content="Nur Aisya Zulaikha" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link rel="stylesheet" type="text/css" href="style.css" />
+
+</head>
+
+<body>
+
+<div class="header">
+    <img src="images/banner.png" class="banner" alt="Between the Lines" />
+</div>
+
+<table class="navigation">
+<tr>
+    <td><a href="index.html">Home</a></td>
+    <td><a href="aboutme.html">About Me</a></td>
+    <td><a href="myroots.html">My Roots</a></td>
+    <td><a href="mycircle.html">My Circle</a></td>
+    <td><a href="thingsiadore.html">Things I Adore</a></td>
+    <td><a href="mywatchlist.html">My Watchlist</a></td>
+    <td><a href="lifeinframes.html">Life in Frames</a></td>
+    <td><a href="pawsandchaos.html" class="active">Paws &amp; Chaos</a></td>
+</tr>
+</table>
+
+<main class="pawspage" id="pawstop">
+
+<!-- HERO SECTION -->
+
+<section class="pawshero">
+
+    <div class="pawsherotext">
+
+        <h1>
+            PAWS &amp;<br />
+            <span>CHAOS.</span>
+        </h1>
+
+        <p>A CAT PHOTO &amp; VIDEO JOURNAL</p>
+
+        <div class="pawsline"></div>
+
+    </div>
+
+    <div class="pawsheroimage">
+
+        <img src="images/pawshero.png" alt="My beloved cat" />
+
+    </div>
+
+</section>
+
+
+<!-- FILMSTRIP SECTION -->
+
+<section class="pawsfilmsection">
+
+    <div class="pawsfilmstrip">
+
+        <a href="images/paws1.png" class="pawsphoto">
+            <img src="images/paws1.png" alt="Cat memory 1" />
+        </a>
+
+        <a href="images/paws2.png" class="pawsphoto">
+            <img src="images/paws2.png" alt="Cat memory 2" />
+        </a>
+
+        <a href="images/paws3.png" class="pawsphoto">
+            <img src="images/paws3.png" alt="Cat memory 3" />
+        </a>
+
+        <a href="images/paws4.png" class="pawsphoto">
+            <img src="images/paws4.png" alt="Cat memory 4" />
+        </a>
+
+        <a href="images/paws5.png" class="pawsphoto">
+            <img src="images/paws5.png" alt="Cat memory 5" />
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- VIDEO SECTION -->
+
+<section class="pawsmotion">
+
+    <div class="pawsvideowrapper">
+
+        <button type="button"
+                class="pawsvideobutton"
+                onclick="changePawsVideo(-1)"
+                aria-label="Previous video">
+            &#10094;
+        </button>
+
+        <div class="pawsvideoscreen">
+
+            <video id="pawsvideo"
+                   controls="controls"
+                   preload="metadata"
+                   playsinline="playsinline">
+
+                <source src="videos/pawsvideo1.mp4"
+                        type="video/mp4" />
+
+                Your browser does not support video.
+
+            </video>
+
+        </div>
+
+        <button type="button"
+                class="pawsvideobutton"
+                onclick="changePawsVideo(1)"
+                aria-label="Next video">
+            &#10095;
+        </button>
+
+    </div>
+
+    <div class="pawsmotiontext">
+
+        <p class="pawslabel">05 VIDEOS</p>
+
+        <div class="pawsline"></div>
+
+        <h2>
+            Caught<br />
+            in <span>Motion.</span>
+        </h2>
+
+        <div class="pawsline"></div>
+
+        <p id="pawsvideocounter">01 / 05</p>
+
+    </div>
+
+</section>
+
+
+<!-- PHOTO GALLERY -->
+
+<section class="pawsgallery">
+
+    <div class="pawsgallerygrid">
+
+        <div class="pawsgallerytitle">
+
+            <p class="pawslabel">16 PHOTOS</p>
+
+            <div class="pawsline"></div>
+
+            <h2>
+                A Little<br />
+                More <span>Chaos.</span>
+            </h2>
+
+        </div>
+
+        <a href="images/paws6.png" class="pawsphoto">
+            <img src="images/paws6.png" alt="Cat memory 6" />
+        </a>
+
+        <a href="images/paws7.png" class="pawsphoto">
+            <img src="images/paws7.png" alt="Cat memory 7" />
+        </a>
+
+        <a href="images/paws8.png" class="pawsphoto">
+            <img src="images/paws8.png" alt="Cat memory 8" />
+        </a>
+
+        <a href="images/paws9.png" class="pawsphoto">
+            <img src="images/paws9.png" alt="Cat memory 9" />
+        </a>
+
+        <a href="images/paws10.png" class="pawsphoto">
+            <img src="images/paws10.png" alt="Cat memory 10" />
+        </a>
+
+        <a href="images/paws11.png" class="pawsphoto">
+            <img src="images/paws11.png" alt="Cat memory 11" />
+        </a>
+
+        <a href="images/paws12.png" class="pawsphoto">
+            <img src="images/paws12.png" alt="Cat memory 12" />
+        </a>
+
+        <a href="images/paws13.png" class="pawsphoto">
+            <img src="images/paws13.png" alt="Cat memory 13" />
+        </a>
+
+        <a href="images/paws14.png" class="pawsphoto">
+            <img src="images/paws14.png" alt="Cat memory 14" />
+        </a>
+
+        <a href="images/paws15.png" class="pawsphoto">
+            <img src="images/paws15.png" alt="Cat memory 15" />
+        </a>
+
+        <a href="images/paws16.png" class="pawsphoto">
+            <img src="images/paws16.png" alt="Cat memory 16" />
+        </a>
+
+
+    </div>
+
+    <div class="pawsend">
+
+        <p>Small paws, big attitudes, zero personal space.</p>
+
+        <a href="#pawstop">Back to Top &#8593;</a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FULL SIZE PHOTO VIEWER -->
+
+<div class="pawsoverlay"
+     id="pawsoverlay"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Cat photo viewer"
+     hidden="hidden">
+
+    <button type="button"
+            class="pawsclose"
+            onclick="closePawsPhoto()"
+            aria-label="Close photo">
+        &#215;
+    </button>
+
+    <button type="button"
+            onclick="changePawsPhoto(-1)"
+            aria-label="Previous photo">
+        &#10094;
+    </button>
+
+    <div class="pawsfullphoto">
+
+        <img id="pawsfullimage"
+             src="images/paws1.png"
+             alt="Cat memory" />
+
+        <p id="pawsphotocounter"></p>
+
+    </div>
+
+    <button type="button"
+            onclick="changePawsPhoto(1)"
+            aria-label="Next photo">
+        &#10095;
+    </button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+    <p>&copy; 2026 Between the Lines. All rights reserved.</p>
+    <p class="footerdetails">This website is created for educational purposes only.<br />
+    Recommended Browser: Google Chrome | Resolution: 1366 &times; 768</p>
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script type="text/javascript">
+//<![CDATA[
+
+var pawsVideoNumber = 1;
+var pawsVideoFiles = [1, 2, 4, 5, 6];
+var pawsTotalVideos = pawsVideoFiles.length;
+var pawsPlayer = document.getElementById("pawsvideo");
+function fitPawsVideo() {
+    if (!pawsPlayer.videoWidth || !pawsPlayer.videoHeight) return;
+    var ratio = pawsPlayer.videoWidth / pawsPlayer.videoHeight;
+    var frame = document.querySelector(".pawsvideoscreen");
+    frame.style.aspectRatio = String(ratio);
+    frame.style.maxWidth = Math.min(800, 440 * ratio) + "px";
+}
+pawsPlayer.addEventListener("loadedmetadata", fitPawsVideo);
+fitPawsVideo();
+
+function changePawsVideo(direction) {
+
+    pawsVideoNumber += direction;
+
+    if (pawsVideoNumber > pawsTotalVideos) {
+        pawsVideoNumber = 1;
+    }
+
+    if (pawsVideoNumber < 1) {
+        pawsVideoNumber = pawsTotalVideos;
+    }
+
+    var video = document.getElementById("pawsvideo");
+
+    video.pause();
+
+    video.src = "videos/pawsvideo" +
+                pawsVideoFiles[pawsVideoNumber - 1] + ".mp4";
+
+    video.load();
+
+    document.getElementById("pawsvideocounter")
+        .textContent =
+            String(pawsVideoNumber).padStart(2, "0")
+            + " / 05";
+
+}
+
+
+/* PHOTO VIEWER */
+
+var pawsPhotos = Array.from(
+    document.querySelectorAll(".pawsphoto")
+);
+
+var pawsCurrentPhoto = 0;
+
+var pawsOverlay =
+    document.getElementById("pawsoverlay");
+
+var pawsPreviousFocus = null;
+var pawsOldOverflow = "";
+
+function showPawsPhoto() {
+
+    document.getElementById("pawsfullimage").src =
+        pawsPhotos[pawsCurrentPhoto].getAttribute("href");
+
+    document.getElementById("pawsfullimage").alt =
+        pawsPhotos[pawsCurrentPhoto]
+        .querySelector("img").alt;
+
+    document.getElementById("pawsphotocounter")
+        .textContent =
+            (pawsCurrentPhoto + 1) +
+            " / " + pawsPhotos.length;
+
+}
+
+pawsPhotos.forEach(function(photo, index) {
+
+    photo.addEventListener("click", function(event) {
+
+        if (event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey) {
+            return;
+        }
+
+        event.preventDefault();
+
+        pawsPreviousFocus = photo;
+
+        pawsOldOverflow = document.body.style.overflow;
+
+        pawsCurrentPhoto = index;
+
+        document.getElementById("pawsvideo").pause();
+
+        showPawsPhoto();
+
+        pawsOverlay.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        document.querySelector(".pawsclose").focus();
+
+    });
+
+});
+
+function changePawsPhoto(direction) {
+
+    pawsCurrentPhoto =
+        (pawsCurrentPhoto + direction +
+        pawsPhotos.length) % pawsPhotos.length;
+
+    showPawsPhoto();
+
+}
+
+function closePawsPhoto() {
+
+    pawsOverlay.hidden = true;
+
+    document.body.style.overflow = pawsOldOverflow;
+
+    if (pawsPreviousFocus) {
+        pawsPreviousFocus.focus();
+    }
+
+}
+
+pawsOverlay.addEventListener("click", function(event) {
+
+    if (event.target === pawsOverlay) {
+        closePawsPhoto();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (pawsOverlay.hidden) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closePawsPhoto();
+    }
+
+    if (event.key === "ArrowLeft") {
+        changePawsPhoto(-1);
+    }
+
+    if (event.key === "ArrowRight") {
+        changePawsPhoto(1);
+    }
+
+    if (event.key === "Tab") {
+
+        var buttons = Array.from(
+            pawsOverlay.querySelectorAll("button")
+        );
+
+        var index = buttons.indexOf(document.activeElement);
+
+        event.preventDefault();
+
+        buttons[
+            (index + (event.shiftKey ? -1 : 1)
+            + buttons.length) % buttons.length
+        ].focus();
+
+    }
+
+});
+
+//]]>
+</script>
+
+</body>
+</html>

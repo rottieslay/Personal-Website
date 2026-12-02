@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<title>Life in Frames | Nur Aisya Personal Website</title>
+
+<meta charset="UTF-8" />
+<meta name="description" content="A personal archive of everyday memories" />
+<meta name="keywords" content="Gallery, Photos, Memories, Videos" />
+<meta name="author" content="Nur Aisya Zulaikha" />
+
+<link rel="stylesheet" type="text/css" href="style.css" />
+
+</head>
+
+<body>
+
+<div class="header">
+    <img src="images/banner.png" class="banner" alt="Between the Lines" />
+</div>
+
+<table class="navigation">
+<tr>
+    <td><a href="index.html">Home</a></td>
+    <td><a href="aboutme.html">About Me</a></td>
+    <td><a href="myroots.html">My Roots</a></td>
+    <td><a href="mycircle.html">My Circle</a></td>
+    <td><a href="thingsiadore.html">Things I Adore</a></td>
+    <td><a href="mywatchlist.html">My Watchlist</a></td>
+    <td><a href="lifeinframes.html" class="active">Life in Frames</a></td>
+    <td><a href="pawsandchaos.html">Paws &amp; Chaos</a></td>
+</tr>
+</table>
+
+<!-- LIFE IN FRAMES -->
+
+<main class="lifepage" id="lifetop">
+
+<div class="lifepaper">
+
+    <div class="lifemast">
+
+        <span>THE PERSONAL ARCHIVE</span>
+
+        <span>VOL. 01 — 2026</span>
+
+    </div>
+
+    <div class="lifetitle">
+
+        <h2>Life in <i>Frames.</i></h2>
+
+        <p>A life well lived, a camera roll well loved.</p>
+
+    </div>
+
+    <!-- INTRODUCTION -->
+
+    <div class="lifeintro">
+
+        <h3>The art of noticing.</h3>
+
+        <p>
+            Random outings, familiar faces, little details
+            and everything in between. A collection of
+            moments I wish I could keep forever.
+        </p>
+
+        <p>
+            <i>Nothing too perfect, just life as it happens.</i>
+        </p>
+
+        <a href="#lifegallery">
+            Explore the archive &#8595;
+        </a>
+
+    </div>
+
+    <!-- CAMERA ROLL -->
+
+    <div class="lifesectionlabel" id="lifegallery">
+
+        <span>THE CAMERA ROLL</span>
+
+        <span>49 PHOTOS / 02 FILMS</span>
+
+    </div>
+
+    <div class="lifegrid">
+
+        <div class="lifecol" id="lifecolumn1">
+        </div>
+
+        <div class="lifecol" id="lifecolumn2">
+        </div>
+
+        <div class="lifecol" id="lifecolumn3">
+        </div>
+
+    </div>
+
+    <p class="lifeend">
+        Little moments, big feelings.
+    </p>
+
+    <div class="lifeback">
+
+        <a href="#lifetop">
+            Back to Top &#8593;
+        </a>
+
+    </div>
+
+</div>
+
+</main>
+
+<!-- FULL SIZE PHOTO VIEWER -->
+
+<div class="lifeoverlay"
+     id="lifeoverlay"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Photo viewer"
+     hidden="hidden">
+
+    <button type="button"
+            class="lifeclose"
+            aria-label="Close photo">
+        &#215;
+    </button>
+
+    <button type="button"
+            class="lifeprev"
+            aria-label="Previous photo">
+        &#10094;
+    </button>
+
+    <div class="lifeview">
+
+        <img id="lifeviewimage"
+             src="images/gallery1.png"
+             alt="Personal memory" />
+
+        <p id="lifecounter"></p>
+
+    </div>
+
+    <button type="button"
+            class="lifenext"
+            aria-label="Next photo">
+        &#10095;
+    </button>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+    <p>&copy; 2026 Between the Lines. All rights reserved.</p>
+    <p class="footerdetails">This website is created for educational purposes only.<br />
+    Recommended Browser: Google Chrome | Resolution: 1366 &times; 768</p>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script type="text/javascript">
+//<![CDATA[
+
+/* FIRST COLUMN */
+
+var columnOne = [
+
+    5, 12, 32, 28, 9,
+    "video1",
+    2, 37, 14, 24, 10,
+    40, 35, 23, 26, 19, 48
+
+];
+
+
+/* SECOND COLUMN */
+
+var columnTwo = [
+
+    34, 31, 20, 6, 33,
+    16, 4, 38, 25, 18,
+    43, 17, 42, 11, 44, 47, 49
+
+];
+
+
+/* THIRD COLUMN */
+
+var columnThree = [
+
+    8, 1, 27, 15, 13,
+    22, 7, 41, 30,
+    "video2",
+    36, 3, 29, 21, 39,
+    46, 45
+
+];
+
+
+/* CREATE GALLERY PHOTOS */
+
+function createPhoto(number, position) {
+
+    var figure = document.createElement("figure");
+
+    figure.className = "lifefigure";
+
+    var link = document.createElement("a");
+
+    link.className = "lifephoto";
+
+    link.href = "images/gallery" + number + ".png";
+
+    link.setAttribute("data-position", position);
+
+    var image = document.createElement("img");
+
+    image.src = "images/gallery" + number + ".png";
+
+    image.alt = "Personal memory " + number;
+
+    image.loading = "eager";
+
+    var caption = document.createElement("figcaption");
+
+    caption.textContent =
+        "FIG. " + String(position).padStart(2, "0");
+
+    link.appendChild(image);
+
+    figure.appendChild(link);
+
+    figure.appendChild(caption);
+
+    return figure;
+
+}
+
+
+/* CREATE GALLERY VIDEOS */
+
+function createVideo(number) {
+
+    var figure = document.createElement("figure");
+
+    figure.className = "lifefigure";
+
+    var video = document.createElement("video");
+
+    video.controls = true;
+
+    video.preload = "metadata";
+
+    video.playsInline = true;
+
+    var source = document.createElement("source");
+
+    source.src = "videos/galleryvideo" + number + ".mp4";
+
+    source.type = "video/mp4";
+
+    video.appendChild(source);
+
+    var caption = document.createElement("figcaption");
+
+    caption.textContent = "MOTION DIARY / 0" + number;
+
+    figure.appendChild(video);
+
+    figure.appendChild(caption);
+
+    return figure;
+
+}
+
+
+/* DISPLAY MIXED GALLERY */
+
+var columns = [
+
+    columnOne,
+    columnTwo,
+    columnThree
+
+];
+
+var columnIds = [
+
+    "lifecolumn1",
+    "lifecolumn2",
+    "lifecolumn3"
+
+];
+
+var photoNumber = 0;
+
+var maximumRows = Math.max(
+
+    columnOne.length,
+    columnTwo.length,
+    columnThree.length
+
+);
+
+for (var row = 0; row < maximumRows; row++) {
+
+    for (var col = 0; col < columns.length; col++) {
+
+        var item = columns[col][row];
+
+        if (item === undefined) {
+
+            continue;
+
+        }
+
+        var container =
+            document.getElementById(columnIds[col]);
+
+        if (item === "video1") {
+
+            container.appendChild(createVideo(1));
+
+        } else if (item === "video2") {
+
+            container.appendChild(createVideo(2));
+
+        } else {
+
+            photoNumber++;
+
+            container.appendChild(
+                createPhoto(item, photoNumber)
+            );
+
+        }
+
+    }
+
+}
+
+
+/* AUTOMATIC COLUMN BALANCING */
+
+var galleryColumns = Array.from(
+    document.querySelectorAll(".lifecol")
+);
+
+function columnHeight(column) {
+
+    return column.getBoundingClientRect().height;
+
+}
+
+function heightDifference() {
+
+    var heights = galleryColumns.map(columnHeight);
+
+    return Math.max.apply(null, heights) -
+           Math.min.apply(null, heights);
+
+}
+
+function balanceGallery() {
+
+    for (var attempt = 0; attempt < 15; attempt++) {
+
+        var sortedColumns = galleryColumns.slice();
+
+        sortedColumns.sort(function(a, b) {
+
+            return columnHeight(b) - columnHeight(a);
+
+        });
+
+        var tallest = sortedColumns[0];
+
+        var shortest = sortedColumns[2];
+
+        var oldDifference = heightDifference();
+
+        if (oldDifference < 30) {
+
+            break;
+
+        }
+
+        var lastFigure = tallest.lastElementChild;
+
+        if (!lastFigure ||
+            tallest.children.length <= 10 ||
+            lastFigure.querySelector("video")) {
+
+            break;
+
+        }
+
+        shortest.appendChild(lastFigure);
+
+        var newDifference = heightDifference();
+
+        if (newDifference >= oldDifference) {
+
+            tallest.appendChild(lastFigure);
+
+            break;
+
+        }
+
+    }
+
+    updatePhotoNumbers();
+
+}
+
+
+/* UPDATE PHOTO NUMBERS */
+
+var photoLinks = [];
+
+function updatePhotoNumbers() {
+
+    photoLinks = Array.from(
+        document.querySelectorAll(".lifephoto")
+    );
+
+    photoLinks.sort(function(a, b) {
+
+        var first = a.getBoundingClientRect();
+
+        var second = b.getBoundingClientRect();
+
+        if (Math.abs(first.top - second.top) < 5) {
+
+            return first.left - second.left;
+
+        }
+
+        return first.top - second.top;
+
+    });
+
+    photoLinks.forEach(function(link, index) {
+
+        link.setAttribute("data-position", index + 1);
+
+        link.parentElement.querySelector("figcaption")
+            .textContent =
+                "FIG. " + String(index + 1).padStart(2, "0");
+
+    });
+
+}
+
+
+/* BALANCE AFTER MEDIA LOAD */
+
+var balanceTimer;
+
+function scheduleBalance() {
+
+    clearTimeout(balanceTimer);
+
+    balanceTimer = setTimeout(function() {
+
+        balanceGallery();
+
+    }, 250);
+
+}
+
+window.addEventListener("load", scheduleBalance);
+
+window.addEventListener("resize", scheduleBalance);
+
+document.querySelectorAll(".lifegrid img")
+    .forEach(function(image) {
+
+        image.addEventListener("load", scheduleBalance);
+
+        image.addEventListener("error", scheduleBalance);
+
+    });
+
+document.querySelectorAll(".lifegrid video")
+    .forEach(function(video) {
+
+        video.addEventListener(
+            "loadedmetadata",
+            scheduleBalance
+        );
+
+    });
+
+updatePhotoNumbers();
+
+scheduleBalance();
+
+
+/* FULL SIZE PHOTO VIEWER */
+
+var lifeOverlay =
+    document.getElementById("lifeoverlay");
+
+var lifeImage =
+    document.getElementById("lifeviewimage");
+
+var lifeCounter =
+    document.getElementById("lifecounter");
+
+var lifeClose =
+    document.querySelector(".lifeclose");
+
+var currentPhoto = 0;
+
+var previousFocus = null;
+
+var oldOverflow = "";
+
+
+/* DISPLAY SELECTED PHOTO */
+
+function showPhoto(index) {
+
+    currentPhoto =
+        (index + photoLinks.length) % photoLinks.length;
+
+    lifeImage.src =
+        photoLinks[currentPhoto].getAttribute("href");
+
+    lifeImage.alt =
+        photoLinks[currentPhoto].querySelector("img").alt;
+
+    lifeCounter.textContent =
+        (currentPhoto + 1) + " / " + photoLinks.length;
+
+}
+
+
+/* OPEN PHOTO */
+
+document.querySelectorAll(".lifephoto")
+    .forEach(function(link) {
+
+        link.addEventListener("click", function(event) {
+
+            if (event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            previousFocus = link;
+
+            oldOverflow = document.body.style.overflow;
+
+            document.querySelectorAll(".lifepage video")
+                .forEach(function(video) {
+
+                    video.pause();
+
+                });
+
+            showPhoto(photoLinks.indexOf(link));
+
+            lifeOverlay.hidden = false;
+
+            document.body.style.overflow = "hidden";
+
+            lifeClose.focus();
+
+        });
+
+    });
+
+
+/* CLOSE PHOTO */
+
+function closePhoto() {
+
+    lifeOverlay.hidden = true;
+
+    document.body.style.overflow = oldOverflow;
+
+    if (previousFocus) {
+
+        previousFocus.focus();
+
+    }
+
+}
+
+lifeClose.addEventListener("click", closePhoto);
+
+
+/* PREVIOUS PHOTO */
+
+document.querySelector(".lifeprev")
+    .addEventListener("click", function() {
+
+        showPhoto(currentPhoto - 1);
+
+    });
+
+
+/* NEXT PHOTO */
+
+document.querySelector(".lifenext")
+    .addEventListener("click", function() {
+
+        showPhoto(currentPhoto + 1);
+
+    });
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+lifeOverlay.addEventListener("click", function(event) {
+
+    if (event.target === lifeOverlay) {
+
+        closePhoto();
+
+    }
+
+});
+
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
+
+    if (lifeOverlay.hidden) {
+
+        return;
+
+    }
+
+    if (event.key === "Escape") {
+
+        closePhoto();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        showPhoto(currentPhoto - 1);
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        showPhoto(currentPhoto + 1);
+
+    }
+
+    if (event.key === "Tab") {
+
+        var buttons = Array.from(
+            lifeOverlay.querySelectorAll("button")
+        );
+
+        var index = buttons.indexOf(document.activeElement);
+
+        event.preventDefault();
+
+        buttons[
+            (index + (event.shiftKey ? -1 : 1)
+            + buttons.length) % buttons.length
+        ].focus();
+
+    }
+
+});
+
+//]]>
+</script>
+
+</body>
+</html>
